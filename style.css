@@ -1,0 +1,1472 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    overflow: hidden;
+
+    color: #17152b;
+
+}
+
+
+/* =========================================================
+   PAGE SYSTEM
+========================================================= */
+
+.page {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding:
+        80px 20px 60px;
+
+    display: none;
+
+    opacity: 0;
+
+    transform:
+        translateX(35px)
+        scale(.98);
+
+    transition:
+        opacity .35s ease,
+        transform .35s ease;
+
+}
+
+
+.page.active {
+
+    display: block;
+
+    opacity: 1;
+
+    transform:
+        translateX(0)
+        scale(1);
+
+}
+
+
+/* =========================================================
+   FLOATING EMOJI
+========================================================= */
+
+.emoji-container {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 999;
+
+}
+
+
+.floating-emoji {
+
+    position: absolute;
+
+    bottom: -60px;
+
+    animation:
+        floatUp linear forwards;
+
+}
+
+
+@keyframes floatUp {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+
+    }
+
+    15% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        transform:
+            translateY(-115vh)
+            rotate(360deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+button {
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    border: none;
+
+}
+
+
+.main-button,
+.next-button {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    padding:
+        14px 24px;
+
+    border:
+        4px solid #211d43;
+
+    border-radius: 999px;
+
+    background: #ff3cac;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 1000;
+
+    box-shadow:
+        6px 6px 0 #211d43;
+
+    transition:
+        .2s ease;
+
+}
+
+
+.main-button:hover,
+.next-button:hover {
+
+    transform:
+        translate(-3px, -3px);
+
+    box-shadow:
+        9px 9px 0 #211d43;
+
+}
+
+
+.main-button:active,
+.next-button:active {
+
+    transform:
+        translate(3px, 3px);
+
+    box-shadow:
+        2px 2px 0 #211d43;
+
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.back-button {
+
+    position: fixed;
+
+    top: 18px;
+    left: 18px;
+
+    z-index: 1000;
+
+    padding:
+        9px 16px;
+
+    border:
+        3px solid #211d43;
+
+    border-radius: 999px;
+
+    background: white;
+
+    color: #211d43;
+
+    font-size: 13px;
+
+    font-weight: 1000;
+
+    box-shadow:
+        4px 4px 0 #211d43;
+
+}
+
+
+/* =========================================================
+   COMMON
+========================================================= */
+
+.section-label {
+
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    padding:
+        7px 12px;
+
+    background: #b8ff00;
+
+    border:
+        3px solid #211d43;
+
+    border-radius: 8px;
+
+    color: #211d43;
+
+    font-size: 11px;
+
+    font-weight: 1000;
+
+    letter-spacing: 1.5px;
+
+    transform:
+        rotate(-2deg);
+
+}
+
+
+.small-text {
+
+    color: #211d43;
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+}
+
+
+.tiny-warning {
+
+    margin-top: 13px;
+
+    color: #211d43;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================================
+   SLIDE 1 — OPENING
+========================================================= */
+
+#opening {
+
+    background:
+
+        radial-gradient(
+            circle at 10% 15%,
+            #b8ff00 0 6%,
+            transparent 7%
+        ),
+
+        radial-gradient(
+            circle at 90% 20%,
+            #ff3cac 0 9%,
+            transparent 10%
+        ),
+
+        radial-gradient(
+            circle at 15% 90%,
+            #ffeb00 0 7%,
+            transparent 8%
+        ),
+
+        linear-gradient(
+            135deg,
+            #00e5ff,
+            #7c5cff 50%,
+            #ff3cac
+        );
+
+}
+
+
+.opening-container {
+
+    width: 100%;
+
+    max-width: 650px;
+
+    margin: auto;
+
+    padding:
+        10px 0 40px;
+
+    text-align: center;
+
+}
+
+
+.warning-badge {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    padding:
+        9px 15px;
+
+    background: #ffeb00;
+
+    border:
+        4px solid #211d43;
+
+    border-radius: 12px;
+
+    font-weight: 1000;
+
+    box-shadow:
+        6px 6px 0 #211d43;
+
+    transform:
+        rotate(-3deg);
+
+}
+
+
+/* FOTO OPENING */
+
+.opening-photo {
+
+    position: relative;
+
+    width:
+        min(82vw, 360px);
+
+    margin:
+        20px auto 25px;
+
+    padding: 9px;
+
+    background: white;
+
+    border:
+        5px solid #211d43;
+
+    border-radius: 24px;
+
+    box-shadow:
+        9px 9px 0 #211d43;
+
+    transform:
+        rotate(-2deg);
+
+}
+
+
+.opening-photo img {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 430px;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+
+}
+
+
+/* STICKERS */
+
+.photo-sticker {
+
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    background: white;
+
+    border:
+        4px solid #211d43;
+
+    border-radius: 50%;
+
+    font-size: 26px;
+
+    box-shadow:
+        4px 4px 0 #211d43;
+
+}
+
+
+.sticker-1 {
+
+    top: -22px;
+
+    right: -22px;
+
+    background: #ffeb00;
+
+    transform:
+        rotate(12deg);
+
+}
+
+
+.sticker-2 {
+
+    left: -22px;
+
+    bottom: -18px;
+
+    background: #b8ff00;
+
+    transform:
+        rotate(-15deg);
+
+}
+
+
+.sticker-3 {
+
+    right: -25px;
+
+    bottom: 40px;
+
+    background: #00e5ff;
+
+    transform:
+        rotate(15deg);
+
+}
+
+
+/* OPENING TITLE */
+
+.opening-container h1 {
+
+    margin-top: 18px;
+
+    color: white;
+
+    font-size:
+        clamp(
+            42px,
+            11vw,
+            70px
+        );
+
+    line-height: .9;
+
+    font-weight: 1000;
+
+    text-shadow:
+        5px 5px 0 #211d43;
+
+}
+
+
+.opening-container h1 span {
+
+    display: block;
+
+    color: #ffeb00;
+
+}
+
+
+.opening-description {
+
+    margin-top: 17px;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 900;
+
+}
+
+
+/* =========================================================
+   SLIDE 2 — BIRTHDAY
+========================================================= */
+
+#birthday {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #ffeb00 0%,
+            #ffeb00 33%,
+            #ff3cac 33%,
+            #ff3cac 66%,
+            #00e5ff 66%
+        );
+
+}
+
+
+.birthday-container {
+
+    width: 100%;
+
+    max-width: 650px;
+
+    margin: auto;
+
+    text-align: center;
+
+}
+
+
+.party-emoji {
+
+    font-size: 70px;
+
+    animation:
+        partyBounce 1s infinite
+        alternate;
+
+}
+
+
+@keyframes partyBounce {
+
+    from {
+
+        transform:
+            translateY(0)
+            rotate(-5deg);
+
+    }
+
+    to {
+
+        transform:
+            translateY(-10px)
+            rotate(5deg);
+
+    }
+
+}
+
+
+.birthday-container h1 {
+
+    color: white;
+
+    font-size:
+        clamp(
+            42px,
+            10vw,
+            70px
+        );
+
+    line-height: .9;
+
+    font-weight: 1000;
+
+    text-shadow:
+        6px 6px 0 #211d43;
+
+}
+
+
+.birthday-container h1 span {
+
+    display: block;
+
+    color: #b8ff00;
+
+}
+
+
+.birthday-card {
+
+    position: relative;
+
+    max-width: 570px;
+
+    margin:
+        35px auto 0;
+
+    padding:
+        35px 22px;
+
+    background: white;
+
+    border:
+        5px solid #211d43;
+
+    border-radius: 28px;
+
+    box-shadow:
+        9px 9px 0 #211d43;
+
+}
+
+
+.card-sticker {
+
+    position: absolute;
+
+    top: -30px;
+
+    right: -15px;
+
+    font-size: 50px;
+
+    transform:
+        rotate(12deg);
+
+}
+
+
+.birthday-card h2 {
+
+    margin-bottom: 18px;
+
+    color: #ff3cac;
+
+    font-size:
+        clamp(
+            24px,
+            6vw,
+            36px
+        );
+
+}
+
+
+.birthday-card p {
+
+    margin:
+        15px 0;
+
+    line-height: 1.7;
+
+}
+
+
+.roast-box {
+
+    margin:
+        22px 0;
+
+    padding: 18px;
+
+    background: #ffeb00;
+
+    border:
+        4px dashed #211d43;
+
+    border-radius: 17px;
+
+    font-weight: 900;
+
+}
+
+
+.roast-box strong {
+
+    display: block;
+
+    margin-top: 7px;
+
+    color: #ff3cac;
+
+    font-size:
+        clamp(
+            21px,
+            5vw,
+            31px
+        );
+
+}
+
+
+.important-text {
+
+    margin-top: 22px;
+
+    padding: 17px;
+
+    background: #b8ff00;
+
+    border-radius: 15px;
+
+    color: #211d43;
+
+    font-weight: 1000;
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   SLIDE 3 — MEMORIES
+========================================================= */
+
+#memories {
+
+    background: #00e5ff;
+
+}
+
+
+.memories-container {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    text-align: center;
+
+}
+
+
+.memories-container h1 {
+
+    color: #211d43;
+
+    font-size:
+        clamp(
+            37px,
+            9vw,
+            60px
+        );
+
+    line-height: 1;
+
+}
+
+
+.memories-container h1 span {
+
+    color: #ff3cac;
+
+}
+
+
+.memory-intro {
+
+    margin:
+        15px auto 30px;
+
+    line-height: 1.7;
+
+    font-weight: 700;
+
+}
+
+
+/* MEMORY CARD */
+
+.memory-card {
+
+    max-width: 550px;
+
+    margin:
+        35px auto;
+
+    padding: 10px;
+
+    background: white;
+
+    border:
+        5px solid #211d43;
+
+    border-radius: 20px;
+
+    box-shadow:
+        8px 8px 0 #211d43;
+
+}
+
+
+.rotate-left {
+
+    transform:
+        rotate(-2deg);
+
+}
+
+
+.rotate-right {
+
+    transform:
+        rotate(2deg);
+
+}
+
+
+.memory-photo {
+
+    width: 100%;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff3cac,
+            #ffeb00,
+            #00e5ff
+        );
+
+}
+
+
+.memory-photo img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+}
+
+
+.memory-content {
+
+    padding:
+        17px 7px 8px;
+
+    text-align: left;
+
+}
+
+
+.memory-content span {
+
+    color: #7c5cff;
+
+    font-size: 11px;
+
+    font-weight: 1000;
+
+    letter-spacing: 2px;
+
+}
+
+
+.memory-content h2 {
+
+    margin:
+        7px 0;
+
+    color: #211d43;
+
+    font-size: 24px;
+
+}
+
+
+.memory-content p {
+
+    line-height: 1.6;
+
+}
+
+
+/* =========================================================
+   SLIDE 4 — ENDING
+========================================================= */
+
+#ending {
+
+    background:
+
+        radial-gradient(
+            circle at 10% 15%,
+            #ffeb00 0 7%,
+            transparent 8%
+        ),
+
+        radial-gradient(
+            circle at 90% 20%,
+            #00e5ff 0 8%,
+            transparent 9%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ff3cac,
+            #7c5cff
+        );
+
+}
+
+
+.ending-container {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    padding-bottom: 40px;
+
+    text-align: center;
+
+}
+
+
+.big-emoji {
+
+    font-size:
+        clamp(
+            70px,
+            18vw,
+            120px
+        );
+
+    animation:
+        endingBounce 1s infinite
+        alternate;
+
+}
+
+
+@keyframes endingBounce {
+
+    from {
+
+        transform:
+            translateY(0)
+            rotate(-5deg);
+
+    }
+
+    to {
+
+        transform:
+            translateY(-12px)
+            rotate(5deg);
+
+    }
+
+}
+
+
+.ending-small {
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 1000;
+
+    letter-spacing: 3px;
+
+}
+
+
+.ending-container > h1 {
+
+    margin:
+        15px 0 25px;
+
+    color: white;
+
+    font-size:
+        clamp(
+            42px,
+            10vw,
+            70px
+        );
+
+    line-height: .9;
+
+    font-weight: 1000;
+
+    text-shadow:
+        6px 6px 0 #211d43;
+
+}
+
+
+.ending-container > h1 span {
+
+    display: block;
+
+    color: #b8ff00;
+
+}
+
+
+/* ENDING PHOTO */
+
+.ending-photo {
+
+    position: relative;
+
+    width:
+        min(75vw, 280px);
+
+    margin:
+        0 auto 30px;
+
+    padding: 8px;
+
+    background: white;
+
+    border:
+        5px solid #211d43;
+
+    border-radius: 20px;
+
+    box-shadow:
+        8px 8px 0 #211d43;
+
+    transform:
+        rotate(2deg);
+
+}
+
+
+.ending-photo img {
+
+    display: block;
+
+    width: 100%;
+
+    border-radius: 12px;
+
+}
+
+
+.ending-sticker {
+
+    position: absolute;
+
+    right: -20px;
+
+    bottom: -20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 55px;
+
+    height: 55px;
+
+    background: #ffeb00;
+
+    border:
+        4px solid #211d43;
+
+    border-radius: 50%;
+
+    font-size: 28px;
+
+    box-shadow:
+        4px 4px 0 #211d43;
+
+}
+
+
+/* ENDING MESSAGE */
+
+.ending-message {
+
+    max-width: 620px;
+
+    margin: auto;
+
+    padding:
+        30px 22px;
+
+    background: white;
+
+    border:
+        5px solid #211d43;
+
+    border-radius: 28px;
+
+    box-shadow:
+        9px 9px 0 #211d43;
+
+}
+
+
+.ending-message p {
+
+    margin:
+        13px 0;
+
+    line-height: 1.75;
+
+}
+
+
+.highlight-message {
+
+    margin-top: 22px;
+
+    padding: 18px;
+
+    background: #b8ff00;
+
+    border-radius: 16px;
+
+    font-weight: 1000;
+
+    line-height: 1.6;
+
+}
+
+
+.final-joke {
+
+    margin-top: 20px;
+
+    padding: 18px;
+
+    background: #ffeb00;
+
+    border-radius: 17px;
+
+    color: #211d43;
+
+    font-size: 18px;
+
+    font-weight: 1000;
+
+}
+
+
+.final-joke strong {
+
+    display: block;
+
+    margin-top: 5px;
+
+    color: #ff3cac;
+
+    font-size:
+        clamp(
+            30px,
+            8vw,
+            45px
+        );
+
+}
+
+
+.final-box {
+
+    margin:
+        35px auto 15px;
+
+    color: white;
+
+}
+
+
+.final-box span {
+
+    font-size: 13px;
+
+}
+
+
+.final-box h2 {
+
+    margin:
+        5px 0;
+
+    font-size: 34px;
+
+}
+
+
+.final-box p {
+
+    font-size: 11px;
+
+}
+
+
+.bottom-text {
+
+    margin-top: 25px;
+
+    color: white;
+
+    font-weight: 1000;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+
+    .page {
+
+        padding:
+            72px 13px 45px;
+
+    }
+
+
+    .back-button {
+
+        top: 13px;
+
+        left: 13px;
+
+        padding:
+            8px 13px;
+
+        font-size: 12px;
+
+    }
+
+
+    .opening-container {
+
+        padding:
+            5px 0 35px;
+
+    }
+
+
+    .opening-photo {
+
+        width:
+            min(82vw, 320px);
+
+    }
+
+
+    .opening-photo img {
+
+        max-height: 380px;
+
+    }
+
+
+    .photo-sticker {
+
+        width: 43px;
+
+        height: 43px;
+
+        font-size: 22px;
+
+        border-width: 3px;
+
+    }
+
+
+    .sticker-1 {
+
+        right: -15px;
+
+        top: -17px;
+
+    }
+
+
+    .sticker-2 {
+
+        left: -15px;
+
+        bottom: -15px;
+
+    }
+
+
+    .sticker-3 {
+
+        right: -17px;
+
+    }
+
+
+    .opening-container h1 {
+
+        font-size: 46px;
+
+    }
+
+
+    .birthday-container h1 {
+
+        font-size: 48px;
+
+    }
+
+
+    .birthday-card {
+
+        padding:
+            32px 18px;
+
+    }
+
+
+    .roast-box strong {
+
+        font-size: 23px;
+
+    }
+
+
+    .memory-card {
+
+        margin:
+            30px auto;
+
+    }
+
+
+    .ending-container > h1 {
+
+        font-size: 48px;
+
+    }
+
+
+    .ending-message {
+
+        padding:
+            25px 18px;
+
+    }
+
+
+}
+
+
+/* =========================================================
+   SMALL PHONE
+========================================================= */
+
+@media (max-width: 380px) {
+
+
+    .page {
+
+        padding:
+            68px 10px 40px;
+
+    }
+
+
+    .opening-container h1 {
+
+        font-size: 40px;
+
+    }
+
+
+    .birthday-container h1 {
+
+        font-size: 42px;
+
+    }
+
+
+    .memories-container h1 {
+
+        font-size: 38px;
+
+    }
+
+
+    .ending-container > h1 {
+
+        font-size: 42px;
+
+    }
+
+
+    .ending-photo {
+
+        width: 220px;
+
+    }
+
+}
